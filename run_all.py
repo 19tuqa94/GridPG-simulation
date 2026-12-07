@@ -1,4 +1,4 @@
-"""Full experiment campaign. Evaluation seeds 1-30 (main) / 1-10 (sensitivity); tuning used 1000-1005 only.
+"""Full experiment campaign. Evaluation seeds 1-30 (main and sensitivity); tuning used 1000-1005 only.
 Outputs: results/summary.csv (one row per run), results/curves_main.npz (alive/energy vs rounds, main scenario)."""
 import csv
 import os
@@ -21,17 +21,17 @@ def tasks():
             t.append(('main', 'none', 0, p, s, {}))
     for n in (50, 150, 200):
         for p in BASE:
-            for s in range(1, 11):
+            for s in range(1, 31):
                 t.append(('density', 'N', n, p, s, dict(N=n)))
     for f in (0.25, 0.5, 0.75):
         for p in BASE:
-            for s in range(1, 11):
+            for s in range(1, 31):
                 t.append(('der', 'der_frac', f, p, s, dict(der_frac=f)))
     for g in (2, 3, 4, 5):
-        for s in range(1, 11):
+        for s in range(1, 31):
             t.append(('grid', 'grid', g, 'Grid-Greedy-GT', s, dict(grid=g)))
     for p in BASE:
-        for s in range(1, 11):
+        for s in range(1, 31):
             t.append(('bs_center', 'BS', '(125,125)', p, s, dict(BSY=125.0)))
     return t
 
