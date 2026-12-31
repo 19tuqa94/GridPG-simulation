@@ -136,7 +136,7 @@ curve_fig('energy', 'Residual network energy (J)', 'fig_residual_energy', xmax=5
 
 # bar charts FND/HND/LND
 fig, ax = plt.subplots(figsize=(W1, 2.3))
-bw = 0.11
+bw = 0.085
 for i, p in enumerate(ORDER):
     d = main[main.proto == p]
     for j, m in enumerate(('FND', 'HND', 'LND')):
